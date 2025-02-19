@@ -1,8 +1,18 @@
 
 ## 运行环境
 
+- Linux（推荐）/macOS/Windows
 - Docker/Podman
 - Git
+
+> 本文以 Ubuntu 20.04 为例
+
+### 安装 Docker/Podman
+
+两者都可以，任选其一：
+
+- https://docs.docker.com/engine/install/
+- https://podman.io/docs/installation
 
 ## 准备工作
 
@@ -54,9 +64,11 @@ cp example.config.toml config.toml
 
 #### Endpoints
 
-支持多个 RPC 节点，优先使用第一个。
+支持多个 RPC 节点，优先使用第一个。我们注册了 shyft、helius，所以推荐优先使用这些私有节点
 
-> 如果注册了 shyft、helius 或者 quicknode，推荐优先使用这些私有节点
+![image](https://github.com/user-attachments/assets/33fd8853-7a78-462b-800f-167198a1c79a)
+
+将 helius 的 RPC URL 填写到 `endpoints` 中。
 
 ```toml
 [rpc]
@@ -107,7 +119,59 @@ manager_id = 123444  # 管理员 id，管理员无视激活码
 docker compose up -d
 ```
 
+如果使用的 podman 则执行：
+
+```
+podman compose up -d
+```
+
+### 更新
+
+通过 Git 拉取最新的代码：
+
+```bash
+git pull
+```
+
+然后重新构建并启动：
+
+```bash
+docker compose up -d --build
+```
+
+如果使用 podman 则执行：
+
+```
+podman compose up -d --build
+```
+
+### 卸载
+
+```
+docker compose down
+```
+
+然后删除代码仓库即可
+
 
 ## 常见问题
 
-代补充....
+### 如何查看日志
+
+在代码根目录执行：
+
+```bash
+docker compose logs -f
+```
+
+查看指定的服务，如查看 bot 的日志：
+
+```
+docker compose logs -f bot
+```
+
+查看 error 日志：
+
+在项目下的 logs 目录中可查看到：
+
+![image](https://github.com/user-attachments/assets/5eb4258b-053c-4bef-932d-e80e01daac04)
