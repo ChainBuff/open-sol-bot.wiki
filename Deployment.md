@@ -66,7 +66,7 @@ cp example.config.toml config.toml
 
 支持多个 RPC 节点，优先使用第一个。我们注册了 shyft、helius，所以推荐优先使用这些私有节点
 
-![image](https://github.com/user-attachments/assets/33fd8853-7a78-462b-800f-167198a1c79a)
+![image](https://github.com/user-attachments/assets/f855d9b5-858f-4da7-a7c3-dd7655b9fff6)
 
 将 helius 的 RPC URL 填写到 `endpoints` 中。
 
